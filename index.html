@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Pixels - Indie Cyberpunk Game</title>
+    <meta name="description" content="Neon Pixels is a futuristic indie video game combining retro pixel art with cyberpunk aesthetics. Explore neon-lit cities and uncover digital mysteries.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'neon-green': '#00FF41',
+                        'neon-purple': '#9D00FF',
+                        'dark-bg': '#000000',
+                        'dark-card': '#0A0A0A',
+                        'gray-neon': '#1A1A1A'
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+                        'mono': ['Space Mono', 'Courier New', 'monospace']
+                    },
+                    animation: {
+                        'pulse-glow': 'pulse-glow 2s infinite',
+                        'float': 'float 3s ease-in-out infinite'
+                    },
+                    keyframes: {
+                        'pulse-glow': {
+                            '0%, 100%': { opacity: 1 },
+                            '50%': { opacity: 0.7 }
+                        },
+                        'float': {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .neon-border {
+            border: 2px solid #00FF41;
+            box-shadow: 0 0 10px #00FF41, inset 0 0 10px rgba(0, 255, 65, 0.2);
+        }
+        .neon-text {
+            text-shadow: 0 0 5px #00FF41, 0 0 10px rgba(0, 255, 65, 0.5);
+        }
+        .purple-glow {
+            box-shadow: 0 0 15px rgba(157, 0, 255, 0.5);
+        }
+        .neon-btn {
+            background: linear-gradient(90deg, #00FF41 0%, #9D00FF 100%);
+            transition: all 0.3s ease;
+        }
+        .neon-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 255, 65, 0.3);
+        }
+        .pixel-grid {
+            background-image: 
+                linear-gradient(rgba(0, 255, 65, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 65, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<body class="bg-dark-bg text-white min-h-screen overflow-x-hidden">
+    <!-- Navigation -->
+    <header class="sticky top-0 z-50 bg-dark-bg/95 backdrop-blur-sm border-b border-gray-neon">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <div class="text-neon-green font-bold text-2xl font-mono">NEON PIXELS</div>
+                </div>
+                <ul id="nav-list" class="hidden md:flex space-x-8"></ul>
+                <button id="mobile-menu-btn" class="md:hidden text-neon-green">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="md:hidden mt-4 hidden">
+                <ul id="mobile-nav-list" class="space-y-4"></ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden">
+        <div class="absolute inset-0 pixel-grid"></div>
+        <div class="container mx-auto px-4 py-16 md:py-24 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center">
+                <div class="lg:w-1/2 mb-12 lg:mb-0">
+                    <div class="inline-block px-4 py-2 bg-gray-neon rounded-full mb-6 border border-neon-green">
+                        <span class="text-neon-green font-bold text-sm">INDIE GAME RELEASING 2024</span>
+                    </div>
+                    <h1 class="text-4xl md:text-6xl lg:text-7xl font-black mb-6">
+                        <span class="text-white">DIVE INTO</span>
+                        <br>
+                        <span class="text-neon-green neon-text">NEON PIXELS</span>
+                    </h1>
+                    <p class="text-xl text-gray-300 mb-8 max-w-2xl">
+                        A retro-futuristic adventure where pixel art meets cyberpunk. Explore sprawling neon-lit cities, hack digital systems, and uncover the mysteries of the Grid.
+                    </p>
+                    <button id="pre-order-btn" class="neon-btn text-black font-bold text-lg px-8 py-4 rounded-full flex items-center space-x-3">
+                        <span>PRE-ORDER NOW</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <div class="mt-8 flex items-center space-x-6">
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-gamepad text-neon-purple"></i>
+                            <span>PC & Consoles</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-user-friends text-neon-green"></i>
+                            <span>Single Player</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-calendar-alt text-neon-purple"></i>
+                            <span>Q4 2024</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 flex justify-center">
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-gradient-to-r from-neon-green to-neon-purple blur-3xl opacity-20 rounded-full"></div>
+                        <div class="relative neon-border rounded-2xl p-2 bg-dark-card animate-float">
+                            <img src="https://picsum.photos/600/400?random=1" alt="Neon Pixels gameplay screenshot showing futuristic cityscape with neon lights" class="rounded-xl w-full">
+                            <div class="absolute bottom-4 left-4 bg-dark-bg/80 backdrop-blur-sm rounded-lg px-4 py-2">
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-3 h-3 bg-neon-green rounded-full animate-pulse-glow"></div>
+                                    <span class="font-bold">LIVE GAMEPLAY</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Game Section -->
+    <section id="about" class="py-16 bg-dark-card">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-black mb-4">
+                    <span class="text-white">ABOUT THE</span>
+                    <span class="text-neon-green"> GAME</span>
+                </h2>
+                <p class="text-gray-300 max-w-3xl mx-auto">
+                    Neon Pixels combines retro aesthetics with futuristic gameplay. Explore a vast cyberpunk world rendered in stunning pixel art detail.
+                </p>
+            </div>
+            
+            <div id="features-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+        </div>
+    </section>
+
+    <!-- Pixel Art Gallery -->
+    <section id="gallery" class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-black mb-4">
+                    <span class="text-white">PIXEL ART</span>
+                    <span class="text-neon-purple"> GALLERY</span>
+                </h2>
+                <p class="text-gray-300 max-w-3xl mx-auto">
+                    Immerse yourself in our hand-crafted cyberpunk world. Each scene tells a story in the language of pixels.
+                </p>
+            </div>
+            
+            <div id="gallery-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            
+            <div class="text-center mt-12">
+                <button class="px-6 py-3 border-2 border-neon-purple text-neon-purple font-bold rounded-full hover:bg-neon-purple hover:text-white transition-all duration-300">
+                    VIEW ALL SCREENSHOTS
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-20 bg-gradient-to-r from-gray-neon to-dark-card">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="inline-block px-6 py-2 bg-neon-green/20 rounded-full mb-6 border border-neon-green">
+                    <span class="text-neon-green font-bold">LIMITED TIME OFFER</span>
+                </div>
+                <h2 class="text-4xl md:text-5xl font-black mb-6">
+                    <span class="text-white">READY TO EXPLORE THE</span>
+                    <br>
+                    <span class="text-neon-green neon-text">NEON GRID?</span>
+                </h2>
+                <p class="text-xl text-gray-300 mb-10 max-w-2xl mx-auto">
+                    Pre-order now and get exclusive digital artbook, soundtrack, and early access to the beta version.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-6">
+                    <button id="cta-preorder" class="neon-btn text-black font-bold text-lg px-10 py-5 rounded-full text-lg">
+                        <div class="flex items-center justify-center space-x-3">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>PRE-ORDER FOR $24.99</span>
+                        </div>
+                    </button>
+                    <button class="px-8 py-5 border-2 border-neon-purple text-neon-purple font-bold rounded-full hover:bg-neon-purple hover:text-white transition-all duration-300">
+                        <div class="flex items-center justify-center space-x-3">
+                            <i class="fas fa-play-circle"></i>
+                            <span>WATCH TRAILER</span>
+                        </div>
+                    </button>
+                </div>
+                <div class="mt-10 pt-10 border-t border-gray-neon">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                        <div class="text-center">
+                            <div class="text-3xl font-black text-neon-green mb-2">50+</div>
+                            <div class="text-gray-300">HOURS OF GAMEPLAY</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-black text-neon-purple mb-2">8</div>
+                            <div class="text-gray-300">DISTINCT DISTRICTS</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-black text-neon-green mb-2">100+</div>
+                            <div class="text-gray-300">CHARACTERS TO MEET</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-black text-neon-purple mb-2">∞</div>
+                            <div class="text-gray-300">POSSIBLE ENDINGS</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-12 border-t border-gray-neon">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="text-neon-green font-bold text-2xl font-mono mb-4">NEON PIXELS</div>
+                    <p class="text-gray-400 text-sm">
+                        An indie cyberpunk adventure game developed by Pixel Forge Studios.
+                    </p>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold mb-4">QUICK LINKS</h3>
+                    <ul id="footer-links-1" class="space-y-2"></ul>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold mb-4">PLATFORMS</h3>
+                    <ul id="footer-links-2" class="space-y-2"></ul>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold mb-4">STAY CONNECTED</h3>
+                    <p class="text-gray-400 mb-4 text-sm">
+                        Join our community for exclusive updates and behind-the-scenes content.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-neon-green hover:text-white"><i class="fab fa-discord text-xl"></i></a>
+                        <a href="#" class="text-neon-green hover:text-white"><i class="fab fa-twitter text-xl"></i></a>
+                        <a href="#" class="text-neon-green hover:text-white"><i class="fab fa-youtube text-xl"></i></a>
+                        <a href="#" class="text-neon-green hover:text-white"><i class="fab fa-steam text-xl"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-12 pt-8 border-t border-gray-neon text-center text-gray-500 text-sm">
+                <p>&copy; 2024 Pixel Forge Studios. Neon Pixels and all related content are trademarks of Pixel Forge Studios.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Pre-order Modal -->
+    <div id="preorder-modal" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center">
+        <div class="bg-dark-card rounded-2xl p-8 max-w-lg w-full mx-4 border border-neon-green">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-black text-white">PRE-ORDER NEON PIXELS</h3>
+                <button id="close-modal" class="text-gray-400 hover:text-white text-2xl">&times;</button>
+            </div>
+            <div class="space-y-6">
+                <div class="p-4 border border-gray-neon rounded-lg">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <div class="font-bold text-lg">Digital Standard Edition</div>
+                            <div class="text-gray-400 text-sm">Includes full game + digital artbook</div>
+                        </div>
+                        <div class="text-neon-green font-black text-2xl">$24.99</div>
+                    </div>
+                </div>
+                <div class="p-4 border border-neon-purple rounded-lg purple-glow">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <div class="font-bold text-lg">Digital Deluxe Edition</div>
+                            <div class="text-gray-400 text-sm">Game + artbook + soundtrack + beta access</div>
+                        </div>
+                        <div class="text-neon-purple font-black text-2xl">$34.99</div>
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <input type="email" placeholder="Your email address" class="w-full px-4 py-3 bg-gray-neon border border-gray-neon rounded-lg focus:border-neon-green focus:outline-none">
+                    <button class="w-full neon-btn text-black font-bold py-4 rounded-lg">
+                        CONTINUE TO CHECKOUT
+                    </button>
+                </div>
+                <p class="text-gray-400 text-sm text-center">
+                    By pre-ordering, you agree to our Terms of Service. Pre-orders are refundable until release date.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data layer
+        const navigationItems = [
+            { "label": "Home", "href": "#home" },
+            { "label": "About Game", "href": "#about" },
+            { "label": "Gallery", "href": "#gallery" },
+            { "label": "Pre-Order", "href": "#preorder" }
+        ];
+
+        const gameFeatures = [
+            { 
+                "title": "Cyberpunk World", 
+                "description": "Explore sprawling neon-lit cities filled with futuristic technology and gritty back alleys.",
+                "icon": "fas fa-city",
+                "color": "neon-green"
+            },
+            { 
+                "title": "Pixel Art Mastery", 
+                "description": "Every scene is hand-crafted with attention to detail in retro pixel art style.",
+                "icon": "fas fa-palette",
+                "color": "neon-purple"
+            },
+            { 
+                "title": "Hack & Explore", 
+                "description": "Use hacking skills to access restricted areas and uncover digital secrets.",
+                "icon": "fas fa-terminal",
+                "color": "neon-green"
+            },
+            { 
+                "title": "Dynamic Story", 
+                "description": "Your choices shape the narrative with multiple branching storylines.",
+                "icon": "fas fa-book-open",
+                "color": "neon-purple"
+            },
+            { 
+                "title": "Retro Soundtrack", 
+                "description": "Original synthwave and chiptune soundtrack that sets the cyberpunk mood.",
+                "icon": "fas fa-music",
+                "color": "neon-green"
+            },
+            { 
+                "title": "Challenging Combat", 
+                "description": "Strategic real-time combat system with cyber-enhancements and gadgets.",
+                "icon": "fas fa-gamepad",
+                "color": "neon-purple"
+            }
+        ];
+
+        const galleryItems = [
+            { 
+                "title": "Neon Cityscape", 
+                "description": "The main hub city at night",
+                "img": "https://picsum.photos/400/300?random=2",
+                "alt": "Neon cityscape with tall buildings and glowing signs"
+            },
+            { 
+                "title": "Hacker's Den", 
+                "description": "Underground hacking hideout",
+                "img": "https://picsum.photos/400/300?random=3",
+                "alt": "Dark room filled with computer monitors and neon lights"
+            },
+            { 
+                "title": "Cyber Market", 
+                "description": "Busy futuristic marketplace",
+                "img": "https://picsum.photos/400/300?random=4",
+                "alt": "Crowded market with neon signs and futuristic stalls"
+            },
+            { 
+                "title": "Data Stream", 
+                "description": "Visualizing the digital realm",
+                "img": "https://picsum.photos/400/300?random=5",
+                "alt": "Abstract representation of data streams and networks"
+            },
+            { 
+                "title": "Rainy Alley", 
+                "description": "Moody cyberpunk backstreet",
+                "img": "https://picsum.photos/400/300?random=6",
+                "alt": "Rain-soaked alley with neon reflections"
+            },
+            { 
+                "title": "Neon Character", 
+                "description": "Main protagonist design",
+                "img": "https://picsum.photos/400/300?random=7",
+                "alt": "Pixel art character with cybernetic enhancements"
+            }
+        ];
+
+        const footerLinks1 = [
+            { "label": "Development Blog", "href": "#blog" },
+            { "label": "Press Kit", "href": "#press" },
+            { "label": "Support", "href": "#support" },
+            { "label": "Privacy Policy", "href": "#privacy" }
+        ];
+
+        const footerLinks2 = [
+            { "label": "Steam", "href": "#steam" },
+            { "label": "PlayStation", "href": "#playstation" },
+            { "label": "Xbox", "href": "#xbox" },
+            { "label": "Nintendo Switch", "href": "#switch" }
+        ];
+
+        // Reusable render functions
+        function renderNavItems(items) {
+            return items.map(item => 
+                '<li><a href="' + item.href + '" class="text-gray-300 hover:text-neon-green transition-colors duration-300 font-medium">' + item.label + '</a></li>'
+            ).join("");
+        }
+
+        function renderFeatures(items) {
+            return items.map(item => 
+                '<div class="bg-gray-neon rounded-xl p-6 border border-gray-neon hover:border-' + item.color + ' transition-all duration-300">' +
+                '<div class="flex items-center mb-4">' +
+                '<div class="w-12 h-12 rounded-lg bg-' + item.color + '/20 flex items-center justify-center mr-4">' +
+                '<i class="' + item.icon + ' text-' + item.color + ' text-xl"></i>' +
+                '</div>' +
+                '<h3 class="text-xl font-bold text-white">' + item.title + '</h3>' +
+                '</div>' +
+                '<p class="text-gray-400">' + item.description + '</p>' +
+                '</div>'
+            ).join("");
+        }
+
+        function renderGallery(items) {
+            return items.map(item => 
+                '<div class="group relative overflow-hidden rounded-xl bg-dark-card border border-gray-neon hover:border-neon-purple transition-all duration-300">' +
+                '<img src="' + item.img + '" alt="' + item.alt + '" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">' +
+                '<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>' +
+                '<div class="p-4">' +
+                '<h4 class="font-bold text-white">' + item.title + '</h4>' +
+                '<p class="text-gray-400 text-sm">' + item.description + '</p>' +
+                '</div>' +
+                '</div>'
+            ).join("");
+        }
+
+        function renderFooterLinks(items, listId) {
+            return items.map(item => 
+                '<li><a href="' + item.href + '" class="text-gray-400 hover:text-neon-green transition-colors duration-300">' + item.label + '</a></li>'
+            ).join("");
+        }
+
+        // Initialize page content
+        document.getElementById("nav-list").innerHTML = renderNavItems(navigationItems);
+        document.getElementById("mobile-nav-list").innerHTML = renderNavItems(navigationItems);
+        document.getElementById("features-grid").innerHTML = renderFeatures(gameFeatures);
+        document.getElementById("gallery-grid").innerHTML = renderGallery(galleryItems);
+        document.getElementById("footer-links-1").innerHTML = renderFooterLinks(footerLinks1);
+        document.getElementById("footer-links-2").innerHTML = renderFooterLinks(footerLinks2);
+
+        // Mobile menu toggle
+        document.getElementById("mobile-menu-btn").addEventListener("click", function() {
+            const menu = document.getElementById("mobile-menu");
+            menu.classList.toggle("hidden");
+        });
+
+        // Pre-order button handlers
+        const preOrderButtons = [document.getElementById("pre-order-btn"), document.getElementById("cta-preorder")];
+        const modal = document.getElementById("preorder-modal");
+        const closeModal = document.getElementById("close-modal");
+
+        preOrderButtons.forEach(button => {
+            if (button) {
+                button.addEventListener("click", function() {
+                    modal.classList.remove("hidden");
+                    modal.classList.add("flex");
+                });
+            }
+        });
+
+        closeModal.addEventListener("click", function() {
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        });
+
+        // Close modal when clicking outside
+        modal.addEventListener("click", function(e) {
+            if (e.target === modal) {
+                modal.classList.add("hidden");
+                modal.classList.remove("flex");
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.addEventListener("click", function(event) {
+            const link = event.target.closest("a[href^='#']");
+            if (!link) return;
+            
+            const targetId = link.getAttribute("href");
+            if (targetId === "#preorder") {
+                event.preventDefault();
+                modal.classList.remove("hidden");
+                modal.classList.add("flex");
+                return;
+            }
+            
+            if (targetId.startsWith("#")) {
+                event.preventDefault();
+                const target = document.querySelector(targetId);
+                if (target) {
+                    target.scrollIntoView({ 
+                        behavior: "smooth", 
+                        block: "start" 
+                    });
+                    
+                    // Close mobile menu if open
+                    const mobileMenu = document.getElementById("mobile-menu");
+                    mobileMenu.classList.add("hidden");
+                }
+            }
+        });
+
+        // Add active state to navigation based on scroll position
+        window.addEventListener("scroll", function() {
+            const sections = document.querySelectorAll("section[id]");
+            const navLinks = document.querySelectorAll("#nav-list a, #mobile-nav-list a");
+            
+            let current = "";
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= sectionTop - 200) {
+                    current = section.getAttribute("id");
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove("text-neon-green");
+                link.classList.add("text-gray-300");
+                if (link.getAttribute("href").substring(1) === current) {
+                    link.classList.remove("text-gray-300");
+                    link.classList.add("text-neon-green");
+                }
+            });
+        });
+    </script>
+</body>
+</html>
